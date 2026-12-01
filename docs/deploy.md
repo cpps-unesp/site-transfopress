@@ -38,15 +38,19 @@ Num terminal com o repositório, logado na conta do CPPS (`npx wrangler login`):
 
 ## Domínio transfopressbrasil.franca.unesp.br
 
-Hoje o nome aponta para um servidor dentro da unespNET, por isso o site só abre na rede da Unesp. O caminho é o mesmo do `cpps.franca.unesp.br`: um custom hostname do Cloudflare for SaaS na zona `cppsunesp.org`.
+Hoje o nome aponta para o servidor antigo, dentro da unespNET (A 200.145.119.88), por isso o site só abre na rede da Unesp. O caminho é o mesmo do `cpps.franca.unesp.br`, explicado passo a passo em [dominio-unesp.md](dominio-unesp.md). Para o TransfoPress, os valores são:
+
+| O quê | Valor |
+|---|---|
+| Endereço | `transfopressbrasil.franca.unesp.br` |
+| CNAME pedido à TI | `transfopress-proxy.cppsunesp.org` |
+| Custom hostname (zona `cppsunesp.org`) | `transfopressbrasil.franca.unesp.br`, validação HTTP |
+| Rota (já no `wrangler.jsonc`) | `transfopressbrasil.franca.unesp.br/*` → `transfopress-site` |
 
 1. Antes: pelo menos dois administradores, todos com a sessão aberta no workers.dev, e o ponto de restauração do banco anotado (`npx wrangler d1 time-travel info transfopress-site`).
-2. Na zona `cppsunesp.org` (SSL/TLS → Custom Hostnames), acrescente `transfopressbrasil.franca.unesp.br`.
-3. Peça a quem cuida do DNS de `franca.unesp.br` para trocar o registro de `transfopressbrasil` por um CNAME para `proxy.cppsunesp.org` e para criar o TXT de validação que a Cloudflare mostrar.
-4. Acrescente a rota ao `wrangler.jsonc` e faça o deploy. É rota, não *custom domain*, porque o hostname é da zona `cppsunesp.org`:
-   ```jsonc
-   "routes": [{ "pattern": "transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" }],
-   ```
+2. Na zona `cppsunesp.org`: o registro `transfopress-proxy` (cópia do `proxy`, com os CAA) e o custom hostname. Ver o passo 1 de [dominio-unesp.md](dominio-unesp.md).
+3. A rota já está no `wrangler.jsonc`. O deploy precisa de um token com **Workers Routes: Edit** na zona `cppsunesp.org`; o token usado até agora na ipprivm01 (`CF_WORKERS_TOKEN`) só tem permissões de Workers na conta. Sem esse token, crie a rota no painel (Workers e Pages → `transfopress-site` → Configurações → Domínios e rotas).
+4. Peça à TI a troca do registro, com o texto pronto de [dominio-unesp.md](dominio-unesp.md#2-pedido-à-ti-da-unesp-franca).
 5. No admin: Settings → General → **Change domain** → `transfopressbrasil.franca.unesp.br`. Com rota, a verificação automática falha (o Worker não atende a uma requisição dele mesmo para a própria rota): use **Use … anyway**. Cada pessoa, ainda logada no workers.dev, usa **Continue on transfopressbrasil.franca.unesp.br** e cadastra uma passkey no domínio.
 6. Quando todos entrarem pelo domínio, acrescente `"workers_dev": false` ao `wrangler.jsonc` e troque o endereço do servidor `transfopress-site` no `.mcp.json` pelo do domínio (ver [mcp-e-skills.md](mcp-e-skills.md)).
 7. Confira os endereços antigos: `legado/redirects.txt` tem os 422 endereços do site WordPress e o destino de cada um.
