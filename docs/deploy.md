@@ -38,23 +38,22 @@ Num terminal com o repositório, logado na conta do CPPS (`npx wrangler login`):
 
 ## Domínio transfopressbrasil.franca.unesp.br
 
-Hoje o nome aponta para o servidor antigo, dentro da unespNET (A 200.145.119.88), por isso o site só abre na rede da Unesp. O caminho é o mesmo do `cpps.franca.unesp.br`, explicado passo a passo em [dominio-unesp.md](dominio-unesp.md). Para o TransfoPress, os valores são:
+Hoje o nome aponta para o servidor antigo, dentro da unespNET (A 200.145.119.88), por isso o site só abre na rede da Unesp. O passo a passo está em [dominio-unesp.md](dominio-unesp.md). Para o TransfoPress, os valores são:
 
 | O quê | Valor |
 |---|---|
 | Endereço | `transfopressbrasil.franca.unesp.br` |
-| CNAME pedido à TI | `transfopressbrasil-site.cppsunesp.org` |
+| CNAME pedido à TI | `transfopressbrasil-site.cppsunesp.org` (registro criado em 03/12/2026) |
+| Nome de teste | `novo-transfopressbrasil.franca.unesp.br`: CNAME, custom hostname e rota prontos em 03/12/2026 |
 | Custom hostname (zona `cppsunesp.org`) | `transfopressbrasil.franca.unesp.br`, validação HTTP |
-| Rota (já no `wrangler.jsonc`) | `transfopressbrasil.franca.unesp.br/*` → `transfopress-site` |
-| Nome de teste | `novo-transfopressbrasil.franca.unesp.br`, com CNAME, custom hostname e rota próprios |
+| Rota (Workers Routes da zona, no painel) | `transfopressbrasil.franca.unesp.br/*` → `transfopress-site` |
 
 1. Antes: pelo menos dois administradores, todos com a sessão aberta no workers.dev, e o ponto de restauração do banco anotado (`npx wrangler d1 time-travel info transfopress-site`).
-2. Na zona `cppsunesp.org`: o registro `transfopressbrasil-site` (cópia do `proxy`, com os CAA) e os custom hostnames do endereço e do nome de teste. Ver o passo 1 de [dominio-unesp.md](dominio-unesp.md). Teste primeiro pelo nome de teste ([dominio-unesp.md](dominio-unesp.md#testar-antes-com-um-nome-provisório)).
-3. A rota já está no `wrangler.jsonc`. O deploy precisa de um token com **Workers Routes: Edit** na zona `cppsunesp.org`; o token usado até agora na ipprivm01 (`CF_WORKERS_TOKEN`) só tem permissões de Workers na conta. Sem esse token, crie a rota no painel (Workers e Pages → `transfopress-site` → Configurações → Domínios e rotas).
-4. Peça à TI a troca do registro, com o texto pronto de [dominio-unesp.md](dominio-unesp.md#2-pedido-à-ti-da-unesp-franca).
-5. No admin: Settings → General → **Change domain** → `transfopressbrasil.franca.unesp.br`. Com rota, a verificação automática falha (o Worker não atende a uma requisição dele mesmo para a própria rota): use **Use … anyway**. Cada pessoa, ainda logada no workers.dev, usa **Continue on transfopressbrasil.franca.unesp.br** e cadastra uma passkey no domínio.
-6. Quando todos entrarem pelo domínio, acrescente `"workers_dev": false` ao `wrangler.jsonc` e troque o endereço do servidor `transfopress-site` no `.mcp.json` pelo do domínio (ver [mcp-e-skills.md](mcp-e-skills.md)).
-7. Confira os endereços antigos: `legado/redirects.txt` tem os 422 endereços do site WordPress e o destino de cada um.
+2. Na zona `cppsunesp.org`, no painel: o custom hostname e a rota do endereço definitivo, como os do nome de teste (passo 1 de [dominio-unesp.md](dominio-unesp.md)). As rotas não vão para o `wrangler.jsonc`: o deploy não mexe nelas.
+3. Peça à TI a troca do registro, com o texto pronto de [dominio-unesp.md](dominio-unesp.md#2-pedido-à-ti-da-unesp-franca).
+4. No admin: Settings → General → **Change domain** → `transfopressbrasil.franca.unesp.br`. Com rota, a verificação automática falha (o Worker não atende a uma requisição dele mesmo para a própria rota): use **Use … anyway**. Cada pessoa, ainda logada no workers.dev, usa **Continue on transfopressbrasil.franca.unesp.br** e cadastra uma passkey no domínio.
+5. Quando todos entrarem pelo domínio, troque `"workers_dev": true` por `false` no `wrangler.jsonc` e troque o endereço do servidor `transfopress-site` no `.mcp.json` pelo do domínio (ver [mcp-e-skills.md](mcp-e-skills.md)). Apague o custom hostname e a rota do nome de teste.
+6. Confira os endereços antigos: `legado/redirects.txt` tem os 422 endereços do site WordPress e o destino de cada um.
    ```bash
    awk '{print $1}' legado/redirects.txt | while read -r u; do
      printf '%s ' "$u"; curl -s -o /dev/null -L -w '%{http_code}\n' "https://transfopressbrasil.franca.unesp.br$u"

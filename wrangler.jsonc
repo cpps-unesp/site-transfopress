@@ -25,15 +25,13 @@
   // public/wp-content/uploads e são servidas como arquivos estáticos.
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "transfopress-site-media" }],
 
-  // Endereço da Unesp: custom hostname na zona cppsunesp.org (CNAME da Unesp para
-  // transfopressbrasil-site.cppsunesp.org) e esta rota. Rota, não custom domain,
-  // porque o nome não é da zona. O deploy precisa de um token com Workers
-  // Routes: Edit em cppsunesp.org. Ver docs/dominio-unesp.md.
-  // novo-transfopressbrasil é o nome de teste: sai depois da troca definitiva.
-  "routes": [
-    { "pattern": "transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" },
-    { "pattern": "novo-transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" },
-  ],
+  // Endereços da Unesp (*.franca.unesp.br): custom hostname e rota criados no
+  // painel, na zona cppsunesp.org (ver docs/dominio-unesp.md). As rotas ficam
+  // fora deste arquivo de propósito: com "routes" aqui, o deploy substitui as
+  // rotas do painel, pede um token com Workers Routes: Edit e, sem
+  // "workers_dev" explícito, desliga o endereço workers.dev, onde estão as
+  // passkeys do admin. Sem "routes", o deploy não mexe nas rotas.
+  "workers_dev": true,
 
   // Publicação agendada, backups e manutenção do EmDash.
   "triggers": { "crons": ["* * * * *"] },
