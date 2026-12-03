@@ -26,7 +26,7 @@
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "transfopress-site-media" }],
 
   // Endereço da Unesp: custom hostname na zona cppsunesp.org (CNAME da Unesp para
-  // transfopress-proxy.cppsunesp.org) e esta rota. Rota, não custom domain,
+  // transfopressbrasil-site.cppsunesp.org) e esta rota. Rota, não custom domain,
   // porque o nome não é da zona. O deploy precisa de um token com Workers
   // Routes: Edit em cppsunesp.org. Ver docs/dominio-unesp.md.
   "routes": [{ "pattern": "transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" }],
