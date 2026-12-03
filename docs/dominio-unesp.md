@@ -10,7 +10,7 @@ O DNS de `franca.unesp.br` é da TI da Unesp (servidores `ns1.unesp.br` e `ns2.u
 2. **Custom hostname na zona `cppsunesp.org`** (Cloudflare for SaaS): avisa a Cloudflare de que o nome da Unesp é nosso e faz sair o certificado HTTPS para ele. Sem isso, o navegador mostra erro de certificado, e por http a Cloudflare devolve o erro 1001.
 3. **Rota no Worker:** manda os pedidos de `<endereço>` para o Worker do site. Sem a rota, o pedido vai para a origem padrão da zona (`proxy.cppsunesp.org`), e o endereço abre o site do CPPS.
 
-Por que não basta apontar o CNAME para um domínio do Worker (`<site>.cppsunesp.org` ou `*.workers.dev`): o domínio próprio de um Worker só aceita nomes de uma zona nossa. Um nome de fora chega à Cloudflare sem certificado. O Cloudflare Pages faz o custom hostname sozinho quando se acrescenta um domínio externo, mas os nossos sites são Workers.
+Por que não basta apontar o CNAME para um domínio do Worker (`<nome>.cppsunesp.org` ou `*.workers.dev`): o domínio próprio de um Worker só aceita nomes de uma zona nossa. Um nome de fora chega à Cloudflare sem certificado. O Cloudflare Pages faz o custom hostname sozinho quando se acrescenta um domínio externo, mas os nossos sites são Workers.
 
 Não é preciso pedir registros TXT à TI. Com o CNAME no lugar, a Cloudflare valida o nome e emite o certificado por HTTP em alguns minutos. O `cpps.franca.unesp.br` foi feito assim e não tem nenhum TXT no DNS da Unesp.
 
