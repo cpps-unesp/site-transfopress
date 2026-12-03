@@ -38,9 +38,21 @@ Pode ser feito no painel ou pela API (ver [Pela API](#pela-api)). Nada muda no a
      "routes": [{ "pattern": "<endereço>/*", "zone_name": "cppsunesp.org" }],
      ```
 
+## Testar antes com um nome provisório
+
+Para não mexer no endereço em uso, peça primeiro à TI um nome novo, `novo-<nome>.franca.unesp.br`, com CNAME para o mesmo `<nome>-site.cppsunesp.org`. O endereço atual continua como está.
+
+- Na Cloudflare, o nome de teste precisa do próprio custom hostname e da própria rota (itens 2 e 3 do passo 1). A rota entra também no `wrangler.jsonc`, senão o próximo deploy a apaga.
+- As páginas públicas abrem no nome de teste. O admin continua no workers.dev: a passkey vale para um endereço só, e o **Change domain** fica para o endereço definitivo.
+- Depois da troca definitiva, apague o custom hostname e a rota de teste (no painel e no `wrangler.jsonc`) e peça à TI que remova o CNAME de teste.
+
 ## 2. Pedido à TI da Unesp Franca
 
-Texto pronto (troque os nomes e o IP atual, que aparece em `dig +short <endereço>`):
+Texto pronto para o nome de teste:
+
+> Olá. Estamos levando o site `<endereço>` para o mesmo esquema do cpps.franca.unesp.br. Antes de mexer no endereço atual, queríamos testar com um subdomínio novo. Vocês podem criar o CNAME `novo-<nome>.franca.unesp.br` apontando para `<nome>-site.cppsunesp.org`? O registro atual fica como está por enquanto. O certificado HTTPS sai sozinho alguns minutos depois que o CNAME existir. Por favor, nos avisem quando fizerem.
+
+Texto pronto para o endereço definitivo (troque os nomes e o IP atual, que aparece em `dig +short <endereço>`):
 
 > Olá. O site `<endereço>` foi migrado para um novo servidor, da mesma forma que o site do CPPS (cpps.franca.unesp.br). Vocês podem trocar o registro atual de `<endereço>` (hoje A `<IP atual>`) por um CNAME para `<nome>-site.cppsunesp.org`? O certificado HTTPS sai sozinho em alguns minutos. Por favor, nos avisem quando fizerem. Depois que confirmarmos que está tudo certo, o servidor antigo pode ser desligado.
 
@@ -82,8 +94,8 @@ Os deploys pelo `wrangler` com a rota no `wrangler.jsonc` também precisam de **
 
 ## Sites já ligados
 
-| Endereço | CNAME para | Worker |
-|---|---|---|
-| `cpps.franca.unesp.br` | `proxy.cppsunesp.org` | site do CPPS (a origem padrão da zona) |
-| `transfopressbrasil.franca.unesp.br` | `transfopressbrasil-site.cppsunesp.org` | `transfopress-site`, a ligar |
-| `jfb.franca.unesp.br` | `jfb-site.cppsunesp.org` | site do JFB, a ligar |
+| Endereço | Nome de teste | CNAME para | Worker |
+|---|---|---|---|
+| `cpps.franca.unesp.br` | | `proxy.cppsunesp.org` | site do CPPS (a origem padrão da zona) |
+| `transfopressbrasil.franca.unesp.br` | `novo-transfopressbrasil.franca.unesp.br` | `transfopressbrasil-site.cppsunesp.org` | `transfopress-site`, a ligar |
+| `jfb.franca.unesp.br` | `novo-jfb.franca.unesp.br` | `jfb-site.cppsunesp.org` | site do JFB, a ligar |

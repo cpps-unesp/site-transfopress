@@ -29,7 +29,11 @@
   // transfopressbrasil-site.cppsunesp.org) e esta rota. Rota, não custom domain,
   // porque o nome não é da zona. O deploy precisa de um token com Workers
   // Routes: Edit em cppsunesp.org. Ver docs/dominio-unesp.md.
-  "routes": [{ "pattern": "transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" }],
+  // novo-transfopressbrasil é o nome de teste: sai depois da troca definitiva.
+  "routes": [
+    { "pattern": "transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" },
+    { "pattern": "novo-transfopressbrasil.franca.unesp.br/*", "zone_name": "cppsunesp.org" },
+  ],
 
   // Publicação agendada, backups e manutenção do EmDash.
   "triggers": { "crons": ["* * * * *"] },

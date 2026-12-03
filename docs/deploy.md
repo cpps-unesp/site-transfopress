@@ -46,9 +46,10 @@ Hoje o nome aponta para o servidor antigo, dentro da unespNET (A 200.145.119.88)
 | CNAME pedido à TI | `transfopressbrasil-site.cppsunesp.org` |
 | Custom hostname (zona `cppsunesp.org`) | `transfopressbrasil.franca.unesp.br`, validação HTTP |
 | Rota (já no `wrangler.jsonc`) | `transfopressbrasil.franca.unesp.br/*` → `transfopress-site` |
+| Nome de teste | `novo-transfopressbrasil.franca.unesp.br`, com CNAME, custom hostname e rota próprios |
 
 1. Antes: pelo menos dois administradores, todos com a sessão aberta no workers.dev, e o ponto de restauração do banco anotado (`npx wrangler d1 time-travel info transfopress-site`).
-2. Na zona `cppsunesp.org`: o registro `transfopressbrasil-site` (cópia do `proxy`, com os CAA) e o custom hostname. Ver o passo 1 de [dominio-unesp.md](dominio-unesp.md).
+2. Na zona `cppsunesp.org`: o registro `transfopressbrasil-site` (cópia do `proxy`, com os CAA) e os custom hostnames do endereço e do nome de teste. Ver o passo 1 de [dominio-unesp.md](dominio-unesp.md). Teste primeiro pelo nome de teste ([dominio-unesp.md](dominio-unesp.md#testar-antes-com-um-nome-provisório)).
 3. A rota já está no `wrangler.jsonc`. O deploy precisa de um token com **Workers Routes: Edit** na zona `cppsunesp.org`; o token usado até agora na ipprivm01 (`CF_WORKERS_TOKEN`) só tem permissões de Workers na conta. Sem esse token, crie a rota no painel (Workers e Pages → `transfopress-site` → Configurações → Domínios e rotas).
 4. Peça à TI a troca do registro, com o texto pronto de [dominio-unesp.md](dominio-unesp.md#2-pedido-à-ti-da-unesp-franca).
 5. No admin: Settings → General → **Change domain** → `transfopressbrasil.franca.unesp.br`. Com rota, a verificação automática falha (o Worker não atende a uma requisição dele mesmo para a própria rota): use **Use … anyway**. Cada pessoa, ainda logada no workers.dev, usa **Continue on transfopressbrasil.franca.unesp.br** e cadastra uma passkey no domínio.
