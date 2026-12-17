@@ -142,7 +142,8 @@ const fundoTopo = /^\/(?!\/)|^https:/.test(topo) ? topo : '/static/img/bg_topo.j
         </div>
       </div>
     </footer>
-    {/* Busca para agentes de IA no navegador do visitante (WebMCP, experimental): ver docs/agentes-no-site.md. */}
+    {/* Busca para agentes de IA no navegador do visitante (WebMCP, experimental): ver docs/agentes-no-site.md.
+        A página "apresentacao" sai como /apresentacao, que redireciona (301) para /. */}
     <WebMcpSearch
       collections={['paginas', 'noticias', 'verbetes', 'memoria']}
       locale={null}

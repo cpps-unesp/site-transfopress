@@ -5,13 +5,15 @@ import { getAparencia, getDownloads, getPaginas, getTextos, type Texto } from '.
 // o site, onde está cada parte e como buscar. Só repete títulos e endereços que
 // já estão nas páginas. Ver docs/agentes-no-site.md.
 
-const limpo = (s: string) => s.replace(/[[\]\n]/g, ' ').trim();
+const limpo = (s: string) => s.replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
 const linha = (titulo: string, caminho: string, site: URL, nota = '') =>
   `- [${limpo(titulo)}](${new URL(caminho, site)})${nota ? `: ${limpo(nota)}` : ''}`;
 const ano = (t: Texto) => (t.data ? String(t.data.getUTCFullYear()) : '');
 
-export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL('https://transfopressbrasil.franca.unesp.br');
+export const GET: APIRoute = async ({ site, cookies, locals }) => {
+  const base = site!;
+  // No modo de edição o EmDash devolve também títulos de rascunhos: nada de cache compartilhado.
+  const logado = Boolean(locals.user) || cookies.get('emdash-edit-mode')?.value === 'true';
   const [aparencia, paginas, noticias, verbetes, memoria, downloads] = await Promise.all([
     getAparencia(),
     getPaginas(),
@@ -22,11 +24,13 @@ export const GET: APIRoute = async ({ site }) => {
   ]);
 
   const partes = [
-    `# ${aparencia.nome}`,
+    `# ${limpo(aparencia.nome)}`,
     '',
-    `> ${aparencia.subtitulo}. Rede de pesquisa sobre a imprensa em língua estrangeira publicada no Brasil (séculos XVIII a XX): verbetes, notícias e a memória dos encontros.`,
+    `> ${limpo(aparencia.subtitulo).replace(/\.$/, '')}. Rede de pesquisa sobre a imprensa em língua estrangeira publicada no Brasil (séculos XVIII a XX): verbetes, notícias e a memória dos encontros.`,
     '',
-    `Busca no conteúdo publicado: ${new URL('/busca?q=TERMO', base)} (página) ou ${new URL('/_emdash/api/search?q=TERMO', base)} (JSON). Mapa completo: ${new URL('/sitemap.xml', base)}.`,
+    `- Busca no conteúdo publicado (página): ${new URL('/busca?q=TERMO', base)}`,
+    `- Busca no conteúdo publicado (JSON): ${new URL('/_emdash/api/search?q=TERMO', base)}`,
+    `- Mapa completo do site: ${new URL('/sitemap.xml', base)}`,
     '',
     '## Páginas',
     linha('Apresentação', '/', base),
@@ -37,6 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...verbetes.map((t) => linha(t.titulo, t.url, base)),
     '',
     '## Memória',
+    linha('Todos os registros dos encontros', '/memoria', base),
     ...memoria.map((t) => linha(t.titulo, t.url, base, ano(t))),
     '',
     '## Notícias',
@@ -50,6 +55,6 @@ export const GET: APIRoute = async ({ site }) => {
   ];
 
   return new Response(partes.join('\n'), {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': logado ? 'private, no-store' : 'public, max-age=3600' },
   });
 };

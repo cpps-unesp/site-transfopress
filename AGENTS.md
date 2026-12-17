@@ -7,7 +7,7 @@ Instruções para assistentes de IA que mexem neste repositório: o site do Tran
 - Antes de responder sobre APIs, configuração ou comportamento do EmDash, consulte o MCP `emdash-docs` (busca na documentação atual) e o código em `node_modules/emdash/src`. A memória do modelo sobre o EmDash costuma estar desatualizada.
 - As skills `emdash:*` (plugin do `.claude/settings.json`) cobrem seed, consultas, Portable Text, CLI, plugins e atualização de versão.
 - O MCP `transfopress-site` edita o conteúdo do site no ar, com o papel de quem fez login. Crie como rascunho e peça conferência no admin antes de publicar. Detalhes em `docs/mcp-e-skills.md`.
-- O que o site oferece a agentes de visitantes (`/llms.txt`, busca WebMCP, robots.txt): `docs/agentes-no-site.md`. Página, coleção ou seção nova entra também em `src/pages/llms.txt.ts` e `src/pages/sitemap.xml.ts`.
+- O que o site oferece a agentes de visitantes (`/llms.txt`, busca WebMCP, robots.txt): `docs/agentes-no-site.md`. Página, coleção ou seção nova entra também em `src/pages/llms.txt.ts`, `src/pages/sitemap.xml.ts` e no `WebMcpSearch` de `src/layouts/Base.astro` (coleções e `routeMap`).
 
 ## Comandos
 
