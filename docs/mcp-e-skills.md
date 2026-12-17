@@ -22,8 +22,8 @@ O EmDash já vem com um servidor MCP ligado (opção `mcp` da integração, `tru
 
 | Ambiente | Endereço do MCP |
 |---|---|
-| Produção, até a troca do domínio | `https://transfopress-site.cpps-franca.workers.dev/_emdash/api/mcp` |
-| Produção, depois da troca | `https://transfopressbrasil.franca.unesp.br/_emdash/api/mcp` |
+| Produção | `https://transfopressbrasil.franca.unesp.br/_emdash/api/mcp` |
+| Produção, endereço antigo (até ser desligado) | `https://transfopress-site.cpps-franca.workers.dev/_emdash/api/mcp` |
 | Local (`npm run dev`) | `http://localhost:4321/_emdash/api/mcp` |
 
 O endpoint só responde a quem está autenticado, e cada pessoa age com o papel que tem no admin: um Contributor continua só criando rascunhos, mesmo pelo assistente. As ferramentas cobrem conteúdo (listar, ler, criar, editar, publicar), mídia, busca, taxonomias, menus e o modelo de conteúdo.
@@ -35,7 +35,7 @@ O endpoint só responde a quem está autenticado, e cada pessoa age com o papel 
   - **Claude (app e claude.ai):** Configurações → Conectores → Adicionar conector personalizado, com o endereço do MCP.
 - **Token de API.** Para clientes sem OAuth ou para automação: no admin, Configurações → API Tokens. Para o dia a dia bastam `content:read`, `content:write`, `media:read` e `media:write`; deixe `admin`, `schema:write`, `settings:manage` e os `transfer:*` (exportar e importar o site) para a pessoa. Configure o cliente com o cabeçalho `Authorization: Bearer <token>` e guarde o token num cofre de senhas, nunca num arquivo do repositório.
 
-Na troca do domínio ([deploy.md](deploy.md#domínio-transfopressbrasilfrancaunespbr)), troque o endereço no `.mcp.json` e reconecte os clientes: o login vale para o endereço em que foi feito.
+O domínio oficial passou a servir o site novo em 16/12/2026 e o `.mcp.json` já aponta para ele. Quem conectou um cliente pelo endereço `workers.dev` precisa conectar de novo pelo domínio: o login (e a passkey) vale para o endereço em que foi feito.
 
 ### Cuidados
 

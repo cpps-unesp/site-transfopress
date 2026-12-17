@@ -8,7 +8,7 @@ import mapa from './lib/redirecionamentos.json';
 const REDIRECIONA = mapa as Record<string, string>;
 
 // Admin do EmDash, arquivos do build e arquivos estáticos ficam como estão.
-const INTOCADO = /^\/(_|\.well-known\/|wp-content\/|static\/|arquivos\/|robots\.txt|favicon|sitemap\.xml)/;
+const INTOCADO = /^\/(_|\.well-known\/|wp-content\/|static\/|arquivos\/|robots\.txt|llms\.txt$|favicon|sitemap\.xml)/;
 
 const CATEGORIAS: Record<string, string> = {
   noticias: '/noticias',

@@ -1,6 +1,7 @@
 ---
 import Redes from '../components/Redes.astro';
 import ImagemSite from '../components/ImagemSite.astro';
+import WebMcpSearch from 'emdash/ui/webmcp-search';
 import { cssAparencia, getAparencia, getMenuPrincipal, getParceiros, srcImagem } from '../lib/conteudo';
 
 interface Props {
@@ -48,6 +49,7 @@ const fundoTopo = /^\/(?!\/)|^https:/.test(topo) ? topo : '/static/img/bg_topo.j
     <link rel="stylesheet" href="/static/css/site.css" />
     {/* Só cores validadas (#rrggbb) em src/lib/conteudo.ts. */}
     <style is:inline set:html={`${cssAparencia(aparencia)}.topo{background-image:url("${encodeURI(fundoTopo).replace(/"/g, '')}")}`} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Índice para assistentes de IA" />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -140,5 +142,12 @@ const fundoTopo = /^\/(?!\/)|^https:/.test(topo) ? topo : '/static/img/bg_topo.j
         </div>
       </div>
     </footer>
+    {/* Busca para agentes de IA no navegador do visitante (WebMCP, experimental): ver docs/agentes-no-site.md.
+        A página "apresentacao" sai como /apresentacao, que redireciona (301) para /. */}
+    <WebMcpSearch
+      collections={['paginas', 'noticias', 'verbetes', 'memoria']}
+      locale={null}
+      routeMap={{ paginas: '/:slug', noticias: '/noticias/:slug', verbetes: '/verbetes/:slug', memoria: '/memoria/:slug' }}
+    />
   </body>
 </html>

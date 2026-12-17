@@ -7,6 +7,7 @@ Instruções para assistentes de IA que mexem neste repositório: o site do Tran
 - Antes de responder sobre APIs, configuração ou comportamento do EmDash, consulte o MCP `emdash-docs` (busca na documentação atual) e o código em `node_modules/emdash/src`. A memória do modelo sobre o EmDash costuma estar desatualizada.
 - As skills `emdash:*` (plugin do `.claude/settings.json`) cobrem seed, consultas, Portable Text, CLI, plugins e atualização de versão.
 - O MCP `transfopress-site` edita o conteúdo do site no ar, com o papel de quem fez login. Crie como rascunho e peça conferência no admin antes de publicar. Detalhes em `docs/mcp-e-skills.md`.
+- O que o site oferece a agentes de visitantes (`/llms.txt`, busca WebMCP, robots.txt): `docs/agentes-no-site.md`. Página, coleção ou seção nova entra também em `src/pages/llms.txt.ts`, `src/pages/sitemap.xml.ts` e no `WebMcpSearch` de `src/layouts/Base.astro` (coleções e `routeMap`).
 
 ## Comandos
 
@@ -22,3 +23,6 @@ Instruções para assistentes de IA que mexem neste repositório: o site do Tran
 - Listas grandes leem só a página pedida (`getTextosPagina`, com `limit`/`offset`): o plano gratuito do Workers tem 10 ms de CPU por requisição.
 - Nada de dado pessoal no repositório: o XML exportado do WordPress tem envios de formulário e nunca entra aqui. E-mails pessoais do conteúdo antigo foram trocados por "[e-mail removido]".
 - Recursos da Cloudflare (banco, bucket, Worker, domínio) só se mudam com o ok de quem cuida do site. Passo a passo em `docs/deploy.md`.
+- Todo PR passa por revisão de um agente independente, que não escreveu o código, antes de ser apresentado para merge.
+- Merge, deploy e publicação só com o sim escrito de quem cuida do site (rafael). Agente não faz `wrangler deploy` nem publica conteúdo por conta própria.
+- Nenhum segredo (tokens, chaves, senhas) no repositório nem em mensagens.

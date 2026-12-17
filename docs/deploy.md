@@ -52,7 +52,7 @@ Hoje o nome aponta para o servidor antigo, dentro da unespNET (A 200.145.119.88)
 2. Na zona `cppsunesp.org`, no painel: o custom hostname e a rota do endereço definitivo, como os do nome de teste (passo 1 de [dominio-unesp.md](dominio-unesp.md)). As rotas não vão para o `wrangler.jsonc`: o deploy não mexe nelas.
 3. Peça à TI a troca do registro, com o texto pronto de [dominio-unesp.md](dominio-unesp.md#2-pedido-à-ti-da-unesp-franca).
 4. No admin: Settings → General → **Change domain** → `transfopressbrasil.franca.unesp.br`. Com rota, a verificação automática falha (o Worker não atende a uma requisição dele mesmo para a própria rota): use **Use … anyway**. Cada pessoa, ainda logada no workers.dev, usa **Continue on transfopressbrasil.franca.unesp.br** e cadastra uma passkey no domínio.
-5. Quando todos entrarem pelo domínio, troque `"workers_dev": true` por `false` no `wrangler.jsonc` e troque o endereço do servidor `transfopress-site` no `.mcp.json` pelo do domínio (ver [mcp-e-skills.md](mcp-e-skills.md)). Apague o custom hostname e a rota do nome de teste.
+5. Quando todos entrarem pelo domínio, troque `"workers_dev": true` por `false` no `wrangler.jsonc` (o `.mcp.json` já aponta para o domínio desde 17/12/2026; ver [mcp-e-skills.md](mcp-e-skills.md)). Apague o custom hostname e a rota do nome de teste.
 6. Confira os endereços antigos: `legado/redirects.txt` tem os 422 endereços do site WordPress e o destino de cada um.
    ```bash
    awk '{print $1}' legado/redirects.txt | while read -r u; do
