@@ -18,6 +18,7 @@ Instruções para assistentes de IA que mexem neste repositório: o site do Tran
 ## Regras deste site
 
 - Textos do site, comentários, commits e docs em português do Brasil. Commits no padrão `tipo(escopo): descrição` (feat, fix, docs, chore).
+- Texto que vai ser lido fora da conversa (página, notícia, resumo, doc, descrição de PR): siga `.claude/skills/empatizar/SKILL.md` antes de entregar. Ela não autoriza mudar fatos nem reescrever texto já aprovado.
 - Conteúdo vive no banco, não no código: mudanças de modelo (coleção ou campo) no site no ar são feitas pelo admin ou pelo MCP e levadas também para `seed/gerar-seed.mjs`.
 - Leia o conteúdo só por `src/lib/conteudo.ts`, que valida tudo o que vem do admin. Imagens de campo passam por `srcImagem()`: as do site antigo têm `provider: "external"` e caminho em `/wp-content/...`.
 - Listas grandes leem só a página pedida (`getTextosPagina`, com `limit`/`offset`): o plano gratuito do Workers tem 10 ms de CPU por requisição.
