@@ -75,4 +75,4 @@ Deploys não mexem no conteúdo. Mudar `seed/seed.json` não altera um banco que
 
 ## Atualizar o EmDash
 
-Numa branch, rode `npx upgrade-emdash@latest`, leia o `.emdash/UPGRADE.md` que ele gera e descarte o que ele puser em `.agents/`, `.claude/skills/` e `skills-lock.json` (as skills chegam pelo plugin `emdash` do `.claude/settings.json`). As migrações do banco rodam sozinhas no primeiro acesso e só andam para frente: antes, anote o ponto de restauração (`npx wrangler d1 time-travel info transfopress-site`).
+Numa branch, rode `npx upgrade-emdash@latest`, leia o `.emdash/UPGRADE.md` que ele gera e descarte o que ele puser em `.agents/`, `.claude/skills/` (menos `.claude/skills/empatizar/`, que é deste site) e `skills-lock.json` (as skills chegam pelo plugin `emdash` do `.claude/settings.json`). As migrações do banco rodam sozinhas no primeiro acesso e só andam para frente: antes, anote o ponto de restauração (`npx wrangler d1 time-travel info transfopress-site`).

@@ -50,6 +50,16 @@ As [skills oficiais do EmDash](https://github.com/emdash-cms/skills) (licença M
 
 - **Claude Code:** o `.claude/settings.json` registra o marketplace `emdash-cms/skills` e ativa o plugin `emdash`. Ao abrir o projeto, o Claude Code pede para confiar no marketplace e instala o plugin; as skills aparecem como `emdash:building-emdash-site` etc. Para pegar versões novas: `/plugin marketplace update emdash`.
 - **Outros assistentes:** `npx skills add emdash-cms/skills` instala para Cursor, Copilot, Codex, Gemini CLI e outros. Não faça commit do `.agents/` nem do `skills-lock.json` que ele gera: as cópias no repositório envelhecem.
-- O `npx upgrade-emdash@latest` (ver [Atualizar o EmDash](deploy.md#atualizar-o-emdash)) também roda esse instalador. Descarte o que ele gerar em `.agents/`, `.claude/skills/` e `skills-lock.json`.
+- O `npx upgrade-emdash@latest` (ver [Atualizar o EmDash](deploy.md#atualizar-o-emdash)) também roda esse instalador. Descarte o que ele gerar em `.agents/`, `.claude/skills/` (menos `.claude/skills/empatizar/`, que é deste site) e `skills-lock.json`.
+
+### Skill do site: `empatizar`
+
+A skill [`empatizar`](../.claude/skills/empatizar/SKILL.md) faz o assistente reler um texto como quem chega de fora: alguém que abriu a página por um link e não viu a conversa que a produziu. Ela tira do texto o relato do processo ("conforme pedido", "nesta versão") e as marcas de correção, e aponta a informação que falta ao leitor. Vale para páginas, notícias, resumos, documentos e descrições de PR, não para código.
+
+- **Claude Code:** fica em `.claude/skills/` e aparece como `/empatizar`. Pode ser chamada pelo nome (por exemplo, "/empatizar revise a página Contato como quem chegou pelo Google") ou entrar sozinha quando o assistente escreve um texto para o site.
+- **Outros assistentes:** o `AGENTS.md` manda seguir o arquivo da skill.
+- Ela não muda datas, nomes, links nem textos já aprovados ou vindos do site antigo: aponta o problema e propõe; se falta informação, pergunta.
+
+A ideia vem da skill "Empathize" de Alex Volkov ([altryne/vstack](https://github.com/altryne/vstack)). O repositório dele não tem licença publicada, então o texto daqui foi escrito do zero, com crédito, em vez de copiado.
 
 As regras específicas deste site estão no [`AGENTS.md`](../AGENTS.md).
